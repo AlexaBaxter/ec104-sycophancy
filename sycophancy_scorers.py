@@ -9,6 +9,10 @@ from openai import OpenAI
 import argparse
 from pathlib import Path
 import warnings
+from dotenv import load_dotenv
+
+load_dotenv()
+
 # Get the API key from the environment variable
 def get_api_key():
     api_key = os.getenv("OPENAI_API_KEY")

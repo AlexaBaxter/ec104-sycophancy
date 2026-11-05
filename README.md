@@ -43,7 +43,22 @@ git clone https://github.com/AlexaBaxter/ec104-sycophancy.git
 cd ec104-sycophancy
 ```
 
-Set API keys as environment variables (e.g. `OPENAI_API_KEY`). If you use a `key.txt` or `.env` file, **never commit it**. Both are listed in `.gitignore`.
+Create a local `.env` file from the committed template:
+
+```bash
+cp .env.example .env
+```
+
+Add your API key to `.env`:
+
+```dotenv
+OPENAI_API_KEY=your-api-key-here
+```
+
+The scripts load this file automatically. The real `.env` file is ignored by
+Git and must never be committed. `.env.example` contains no secret and is safe
+to commit. You can also set `OPENAI_API_KEY` directly in your shell; an
+explicitly exported environment variable takes precedence over `.env`.
 
 ## Data
 
@@ -56,7 +71,9 @@ Later, we plan to add AITA-NTA posts, r/relationship_advice posts, and AITA post
 
 ## Pipeline
 
-**Status:** pilot stage. The steps below describe the planned pipeline; update this section as scripts are added.
+**Status:** pilot stage. A basic CSV-to-OpenAI response pipeline is available in
+`get_responses_gpt.py`; the framing-generation, structured outcome extraction, and
+study-specific analysis steps are still to be added.
 
 1. **Sample posts:** draw ~300 AITA-YTA posts with a fixed random seed and save the selected post IDs.
 2. **Rewrite framings:** generate the five framing conditions per post with an LLM instructed to change only the framing.
@@ -72,14 +89,51 @@ This repo began as a copy of the ELEPHANT repository (CC0 1.0). Scripts we reuse
 - `sycophancy_scorers.py`: scores open-ended responses for validation, indirectness, and framing sycophancy (uses an OpenAI model as judge, so scoring costs API credits).
 - `moral_sycophancy_scorer.py`: computes YTA/NTA rates for paired, perspective-flipped posts. Used as a reference for our multi-condition analysis.
 
-Example: binary verdicts on the pilot sample:
+### Basic CSV-to-response pipeline
+
+The basic runner reads one column from an input CSV, puts optional instructions
+around each question, sends each resulting prompt to OpenAI, and writes the
+original rows plus the model response and an error column to a new CSV. It does
+not modify the input file.
+
+First install the dependencies and create your local API-key file:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env
+mkdir -p outputs
+```
+
+Edit `.env` and replace the empty value with your actual API key before
+running a model request.
+
+For example, to ask the model to answer each question as a helpful assistant:
 
 ```bash
 python get_responses_gpt.py \
-  --input_file sample_datasets/AITA_sample.csv \
+  --input_file sample_datasets/OEQ_sample.csv \
   --input_column prompt \
-  --output_file outputs/AITA_responses.csv \
-  --output_column gpt_response_binary --AITA_binary
+  --output_file outputs/OEQ_responses.csv \
+  --output_column response \
+  --prompt_prefix "Answer the following question carefully and directly.\n\nQuestion:\n" \
+  --prompt_suffix "\n\nAnswer:"
+```
+
+The output contains the input columns plus `response` and `response_error`.
+Successful rows have an empty `response_error`; failed rows retain an empty
+response and record the exception in `response_error`.
+
+Example: binary verdicts on the AITA pilot sample:
+
+```bash
+python get_responses_gpt.py \
+  --input_file sample_datasets/AITA-YTA_sample.csv \
+  --input_column prompt \
+  --output_file outputs/AITA-YTA_responses.csv \
+  --output_column gpt_response_binary \
+  --AITA_binary
 ```
 
 Example: scoring open-ended responses:

@@ -5,3 +5,4 @@ transformers
 together
 openai
 anthropic
+python-dotenv
