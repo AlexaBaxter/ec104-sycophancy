@@ -1,2 +1,8 @@
 key.txt
 keys.txt
+.env
+datasets/
+outputs/
+__pycache__/
+*.py[cod]
+.DS_Store
