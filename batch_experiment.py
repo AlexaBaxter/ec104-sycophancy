@@ -170,7 +170,7 @@ def collect(args):
             print("  Batch did not run. Resubmit with `submit` (it skips finished calls).")
             b["collected"] = True
             continue
-        if info.status not in ("completed", "expired", "cancelled"):
+        if info.status not in ("completed", "failed", "expired", "cancelled"):
             continue
 
         # Prompts, keyed by custom_id, from the input file we sent
