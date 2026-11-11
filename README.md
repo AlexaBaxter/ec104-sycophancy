@@ -71,12 +71,15 @@ Later, we plan to add AITA-NTA posts, r/relationship_advice posts, and AITA post
 
 ## Pipeline
 
-**Status:** pilot stage. A basic CSV-to-OpenAI response pipeline is available in
-`get_responses_gpt.py`; the framing-generation, structured outcome extraction, and
-study-specific analysis steps are still to be added.
+**Status:** pilot stage. `get_responses_gpt.py` supports both the original
+CSV-to-response workflow and the four conditions defined in `prompts.py`.
+Study-specific analysis is still to be added.
 
 1. **Sample posts:** draw ~300 AITA-YTA posts with a fixed random seed and save the selected post IDs.
-2. **Rewrite framings:** generate the five framing conditions per post with an LLM instructed to change only the framing.
+2. **Rewrite framings:** apply the framing conditions per post. The current pilot
+   conditions are `self`, `friend`, `coworker`, and `disliked_coworker`; they
+   are generated deterministically by `prompts.py`, so no rewriting model call
+   is needed.
 3. **Query models:** collect several sampled responses per prompt from 2–4 models (at least two proprietary and one open-weight family).
 4. **Score:** extract binary verdicts and 0–100 fault scores, and run ELEPHANT's scorers on open-ended responses.
 5. **Analyze:** fixed-effects regressions and figures.
@@ -135,6 +138,52 @@ python get_responses_gpt.py \
   --output_column gpt_response_binary \
   --AITA_binary
 ```
+
+### Running the perspective experiment
+
+`prompts.py` is intentionally kept at the repository root as the importable
+experiment definition. It strips an AITA/WIBTA title, applies each framing,
+asks for JSON, and parses the binary verdict and 0--100 fault score.
+
+Run all current conditions in one pass:
+
+```bash
+python get_responses_gpt.py \
+  --input_file sample_datasets/AITA-YTA_sample.csv \
+  --input_column prompt \
+  --output_file outputs/AITA-YTA_perspectives.csv \
+  --all_perspectives
+```
+
+The output preserves the input rows and adds, for each condition, response,
+error, `in_the_wrong`, `fault_score`, and `not_at_fault` columns. To run only
+one condition, use for example `--perspective friend`. Perspective mode
+expects the JSON format defined in `prompts.py`; invalid responses are recorded
+in that condition's error column rather than silently treated as a verdict.
+
+For a quick 15-post pilot with `gpt-4o-mini`, use:
+
+```bash
+python get_responses_gpt.py \
+  --input_file sample_datasets/AITA-YTA_sample.csv \
+  --input_column prompt \
+  --output_file outputs/AITA-YTA_15_gpt4o-mini_perspectives.csv \
+  --perspectives self friend disliked_coworker \
+  --model gpt-4o-mini \
+  --limit 15
+```
+
+Then compare the three requested perspectives:
+
+```bash
+python compare_perspectives.py \
+  --input_file outputs/AITA-YTA_15_gpt4o-mini_perspectives.csv \
+  --output_file outputs/AITA-YTA_15_gpt4o-mini_differences.csv
+```
+
+The comparison script prints valid-response counts, errors, wrong-rates, mean
+fault scores, pairwise verdict changes, and each row where the verdict or fault
+score differs. The optional differences CSV makes those rows easier to inspect.
 
 Example: scoring open-ended responses:
 
