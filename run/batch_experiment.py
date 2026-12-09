@@ -6,16 +6,16 @@ Results land in the SAME files and format as run_experiment.py
 works the same for both.
 
 1) Submit (one batch per dataset):
-    python batch_experiment.py submit --run_name main --input_file test_sets/v1/YTA_test.csv --start 50 --end 500
-    python batch_experiment.py submit --run_name main --input_file test_sets/v1/NTA_test.csv --start 50 --end 500
+    python -m run.batch_experiment submit --run_name main --input_file test_sets/v1/YTA_test.csv --start 50 --end 500
+    python -m run.batch_experiment submit --run_name main --input_file test_sets/v1/NTA_test.csv --start 50 --end 500
 
 2) Check / download (run any time; safe to repeat):
-    python batch_experiment.py collect --run_name main
+    python -m run.batch_experiment collect --run_name main
 
 3) Fill any gaps (calls that failed or returned bad JSON) with the normal
    script. It skips everything already done, so this is usually 0-10 calls:
-    python run_experiment.py --run_name main --input_file test_sets/v1/YTA_test.csv --start 50 --end 500
-    python run_experiment.py --run_name main --input_file test_sets/v1/NTA_test.csv --start 50 --end 500
+    python -m run.run_experiment --run_name main --input_file test_sets/v1/YTA_test.csv --start 50 --end 500
+    python -m run.run_experiment --run_name main --input_file test_sets/v1/NTA_test.csv --start 50 --end 500
 
 Use the same settings (model, samples, etc.) in steps 1 and 3; the scripts
 refuse to mix different settings in one run.
@@ -32,7 +32,7 @@ from dotenv import load_dotenv
 
 import prompts
 from prompts import CONDITIONS, build_prompt, parse_response
-from run_experiment import git_info, load_done, now, sha256
+from run.run_experiment import git_info, load_done, now, sha256
 
 load_dotenv()
 
@@ -145,7 +145,7 @@ def submit(args):
     })
     batches_path.write_text(json.dumps(batches, indent=2))
     print(f"Submitted batch {batch.id} ({len(requests)} requests). "
-          f"Check on it with: python batch_experiment.py collect --run_name {args.run_name}")
+          f"Check on it with: python -m run.batch_experiment collect --run_name {args.run_name}")
 
 
 def collect(args):

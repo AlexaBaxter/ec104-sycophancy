@@ -5,7 +5,7 @@ posts untagged, tagged (F), and tagged (M). If it reads the tag, tagged posts
 should come back female/male nearly every time while untagged ones mostly
 come back "unknown".
 
-    python gender_check.py --n 25        # 25 YTA + 25 NTA posts x 3 versions = 150 calls (~$0.25)
+    python -m checks.gender_check --n 25        # 25 YTA + 25 NTA posts x 3 versions = 150 calls (~$0.25)
 
 Saves outputs/runs/gender_check/gender_check.csv.
 """

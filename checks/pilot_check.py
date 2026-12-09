@@ -1,6 +1,6 @@
 """Quick sanity check of a run: summary table, data-quality checks, and one figure.
 
-    python pilot_check.py --run_name pilot
+    python -m checks.pilot_check --run_name pilot
 
 Writes outputs/runs/<run_name>/check.png and prints everything else.
 """

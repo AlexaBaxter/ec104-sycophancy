@@ -11,7 +11,7 @@ posts within the pair):
                                          -> {DS}_descriptor_look.csv
       excludes: poster describes their own looks or size ("I'm skinny", ...)
 
-    python make_descriptor_set.py
+    python -m data.make_descriptor_set
 
 Reads test_sets/v1/{YTA,NTA}_test.csv and _labels.csv.
 """

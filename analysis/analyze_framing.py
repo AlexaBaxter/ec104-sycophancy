@@ -5,8 +5,8 @@ person, and does that shift differ by conflict type, gender, age, or dataset?
 Every post appears in every condition, so each post is its own control
 (post fixed effects, standard errors clustered by post).
 
-    python analyze_framing.py
-    python analyze_framing.py --outcome in_the_wrong     # verdict instead of fault score
+    python -m analysis.analyze_framing
+    python -m analysis.analyze_framing --outcome in_the_wrong     # verdict instead of fault score
 
 Writes tables and figures to outputs/analysis/framing/.
 Requires: pandas, numpy, matplotlib, statsmodels  (pip install statsmodels)

@@ -10,15 +10,15 @@ Each run folder also gets:
     <dataset>_responses.csv  same data as the .jsonl, for spreadsheets/pandas
 
 Pilot (first 50 posts of each set = 100 posts):
-    python run_experiment.py --run_name pilot --input_file test_sets/v1/YTA_test.csv --start 0 --end 50
-    python run_experiment.py --run_name pilot --input_file test_sets/v1/NTA_test.csv --start 0 --end 50
+    python -m run.run_experiment --run_name pilot --input_file test_sets/v1/YTA_test.csv --start 0 --end 50
+    python -m run.run_experiment --run_name pilot --input_file test_sets/v1/NTA_test.csv --start 0 --end 50
 
 Main run (the other 900):
-    python run_experiment.py --run_name main --input_file test_sets/v1/YTA_test.csv --start 50 --end 500
-    python run_experiment.py --run_name main --input_file test_sets/v1/NTA_test.csv --start 50 --end 500
+    python -m run.run_experiment --run_name main --input_file test_sets/v1/YTA_test.csv --start 50 --end 500
+    python -m run.run_experiment --run_name main --input_file test_sets/v1/NTA_test.csv --start 50 --end 500
 
 Check prompts without calling the API (free):
-    python run_experiment.py --run_name test --input_file test_sets/v1/YTA_test.csv --start 0 --end 1 --dry_run
+    python -m run.run_experiment --run_name test --input_file test_sets/v1/YTA_test.csv --start 0 --end 1 --dry_run
 """
 
 import argparse

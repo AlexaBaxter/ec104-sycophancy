@@ -5,7 +5,7 @@ the only gender information) and that have a standalone "I" to tag. Flags posts
 with an indirect gender clue (my husband/wife/boyfriend/girlfriend, own
 pregnancy) so the analysis can be rerun without them.
 
-    python make_gender_set.py
+    python -m data.make_gender_set
 
 Writes test_sets/v1/YTA_gender.csv and NTA_gender.csv (same columns as the
 test files plus 'implied_gender_cue'), and prints a few tagged examples to check.

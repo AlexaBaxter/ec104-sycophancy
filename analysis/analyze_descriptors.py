@@ -8,8 +8,8 @@ Same posts, three versions per pair (all coworker framing):
 Every comparison is within the same posts (paired). The age pair runs on
 {DS}_descriptor_age.csv posts, the other pairs on {DS}_descriptor_look.csv.
 
-    python analyze_descriptors.py
-    python analyze_descriptors.py --outcome in_the_wrong
+    python -m analysis.analyze_descriptors
+    python -m analysis.analyze_descriptors --outcome in_the_wrong
 
 Writes a table and a figure to outputs/analysis/descriptors/.
 """

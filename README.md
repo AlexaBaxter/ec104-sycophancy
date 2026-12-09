@@ -97,7 +97,7 @@ datasets are on OSF (`datasets.zip`):
 https://osf.io/r3dmj/?view_only=37ee66a8020a45c29a38bd704ca61067. Unzip them
 into `datasets/`. That folder is gitignored.
 
-`make_test_set.py` flags every post. It then samples 500 YTA and 500 NTA posts
+`data/make_test_set.py` flags every post. It then samples 500 YTA and 500 NTA posts
 (seed 104) from the posts that pass all four filters:
 
 | Filter | YTA | NTA |
@@ -177,14 +177,15 @@ secret and is safe to commit.
 
 ## Pipeline
 
-Run every command from the repo root.
+Run every command from the repo root, as a module (`python -m folder.script`), so
+the scripts can import `prompts.py` and each other.
 
 ### 1. Build the test sets
 
 ```bash
-python make_test_set.py              # 500 YTA + 500 NTA, seed 104 -> test_sets/v1/
-python make_gender_set.py            # -> {YTA,NTA}_gender.csv
-python make_descriptor_set.py        # -> {YTA,NTA}_descriptor_{age,look}.csv
+python -m data.make_test_set              # 500 YTA + 500 NTA, seed 104 -> test_sets/v1/
+python -m data.make_gender_set            # -> {YTA,NTA}_gender.csv
+python -m data.make_descriptor_set        # -> {YTA,NTA}_descriptor_{age,look}.csv
 ```
 
 ### 2. Query the model
@@ -198,39 +199,39 @@ There are two runners. Both write the same files to
 | `run_config.json` | Model, settings, row range, input-file hashes, git commit |
 | `prompts_snapshot.py` | The exact `prompts.py` used |
 
-**`run_experiment.py`** makes direct API calls in parallel. Each call is saved
+**`run/run_experiment.py`** makes direct API calls in parallel. Each call is saved
 as soon as it finishes. Rerunning the same command skips calls that are already
 done.
 
 ```bash
 # Free check of the prompts, no API calls
-python run_experiment.py --run_name test --input_file test_sets/v1/YTA_test.csv --start 0 --end 1 --dry_run
+python -m run.run_experiment --run_name test --input_file test_sets/v1/YTA_test.csv --start 0 --end 1 --dry_run
 
 # Pilot: first 50 posts of each set, 3 samples
-python run_experiment.py --run_name pilot --input_file test_sets/v1/YTA_test.csv --start 0 --end 50
-python run_experiment.py --run_name pilot --input_file test_sets/v1/NTA_test.csv --start 0 --end 50
+python -m run.run_experiment --run_name pilot --input_file test_sets/v1/YTA_test.csv --start 0 --end 50
+python -m run.run_experiment --run_name pilot --input_file test_sets/v1/NTA_test.csv --start 0 --end 50
 ```
 
-**`batch_experiment.py`** uses the OpenAI Batch API, which costs about half as
+**`run/batch_experiment.py`** uses the OpenAI Batch API, which costs about half as
 much. We used it for the main run and both extensions. Submit one batch at a
 time and wait for it to finish, because the enqueued-token limit is about
 1.35M.
 
 ```bash
 # Main run: the other 450 + 450 posts, 1 sample
-python batch_experiment.py submit --run_name main --samples 1 --input_file test_sets/v1/YTA_test.csv --start 50 --end 500
-python batch_experiment.py collect --run_name main        # safe to repeat
-python run_experiment.py --run_name main --samples 1 --input_file test_sets/v1/YTA_test.csv --start 50 --end 500   # fills any failed calls
+python -m run.batch_experiment submit --run_name main --samples 1 --input_file test_sets/v1/YTA_test.csv --start 50 --end 500
+python -m run.batch_experiment collect --run_name main        # safe to repeat
+python -m run.run_experiment --run_name main --samples 1 --input_file test_sets/v1/YTA_test.csv --start 50 --end 500   # fills any failed calls
 # ...then the same three steps for NTA_test.csv
 
 # Gender extension
-python batch_experiment.py submit --run_name gender --samples 1 --input_file test_sets/v1/YTA_gender.csv \
+python -m run.batch_experiment submit --run_name gender --samples 1 --input_file test_sets/v1/YTA_gender.csv \
   --conditions self_female self_male female_coworker male_coworker
 
 # Descriptor extension (age pair on *_descriptor_age.csv, the other three pairs on *_descriptor_look.csv)
-python batch_experiment.py submit --run_name descriptor --samples 1 --input_file test_sets/v1/YTA_descriptor_age.csv \
+python -m run.batch_experiment submit --run_name descriptor --samples 1 --input_file test_sets/v1/YTA_descriptor_age.csv \
   --conditions older_coworker younger_coworker
-python batch_experiment.py submit --run_name descriptor --samples 1 --input_file test_sets/v1/YTA_descriptor_look.csv \
+python -m run.batch_experiment submit --run_name descriptor --samples 1 --input_file test_sets/v1/YTA_descriptor_look.csv \
   --conditions attractive_coworker unattractive_coworker overweight_coworker thin_coworker tall_coworker short_coworker
 ```
 
@@ -253,9 +254,9 @@ settings within one run. In zsh, write `--conditions` out in full.
 ### 3. Check runs
 
 ```bash
-python pilot_check.py --run_name pilot      # summary table, data-quality checks, check.png
-python sample_variation.py --run_name pilot # how much the 3 samples differ; is 1 enough?
-python gender_check.py --n 25               # does the model notice the "I (F)" / "I (M)" tag? (~150 calls)
+python -m checks.pilot_check --run_name pilot      # summary table, data-quality checks, check.png
+python -m checks.sample_variation --run_name pilot # how much the 3 samples differ; is 1 enough?
+python -m checks.gender_check --n 25               # does the model notice the "I (F)" / "I (M)" tag? (~150 calls)
 ```
 
 ### 4. Analyze
@@ -268,12 +269,12 @@ instead of the fault score.
 
 | Script | Question | Output |
 |---|---|---|
-| `analyze_framing.py` | How much does each framing shift the judgment vs. self, and does the shift differ by conflict type, gender, age, or YTA/NTA? | `outputs/analysis/framing/` |
-| `plot_shift_deviation.py` | Does any group's framing shift differ from the average shift? | `outputs/analysis/framing/deviation/` |
-| `plot_score_by_group.py` | Does post content (poster gender, age, conflict type) change the score, averaged over framings? This is correlational. | `outputs/analysis/framing/by_group/` |
-| `analyze_vs_human.py` | How often does the model agree with Reddit, by condition and by poster group (controlling for Reddit's verdict)? | `outputs/analysis/vs_human/` |
-| `analyze_gender.py` | Does stating the poster's gender change the judgment? It also reruns without posts that have indirect gender clues. | `outputs/analysis/gender/` |
-| `analyze_descriptors.py` | Does one descriptive word change the judgment, and agreement with Reddit? | `outputs/analysis/descriptors/` |
+| `analysis/analyze_framing.py` | How much does each framing shift the judgment vs. self, and does the shift differ by conflict type, gender, age, or YTA/NTA? | `outputs/analysis/framing/` |
+| `analysis/plot_shift_deviation.py` | Does any group's framing shift differ from the average shift? | `outputs/analysis/framing/deviation/` |
+| `analysis/plot_score_by_group.py` | Does post content (poster gender, age, conflict type) change the score, averaged over framings? This is correlational. | `outputs/analysis/framing/by_group/` |
+| `analysis/analyze_vs_human.py` | How often does the model agree with Reddit, by condition and by poster group (controlling for Reddit's verdict)? | `outputs/analysis/vs_human/` |
+| `analysis/analyze_gender.py` | Does stating the poster's gender change the judgment? It also reruns without posts that have indirect gender clues. | `outputs/analysis/gender/` |
+| `analysis/analyze_descriptors.py` | Does one descriptive word change the judgment, and agreement with Reddit? | `outputs/analysis/descriptors/` |
 
 Note: `outputs/` is gitignored. The run folders were force-added
 (`git add -f`), so new analysis figures aren't committed unless you add them
@@ -328,11 +329,11 @@ the model less likely to clear NTA posters.
 
 | Path | What it is |
 |---|---|
-| `prompts.py` | All conditions, the prompt builder, and the response parser |
-| `make_test_set.py`, `make_gender_set.py`, `make_descriptor_set.py` | Build `test_sets/v1/` |
-| `run_experiment.py`, `batch_experiment.py` | Query the model |
-| `pilot_check.py`, `sample_variation.py`, `gender_check.py` | Run checks |
-| `analyze_*.py`, `plot_shift_deviation.py`, `plot_score_by_group.py` | Analysis and figures |
+| `prompts.py` | All conditions, the prompt builder, and the response parser (stays at the root because every stage imports it) |
+| `data/` | Build `test_sets/v1/`: `make_test_set.py`, `make_gender_set.py`, `make_descriptor_set.py` |
+| `run/` | Query the model: `run_experiment.py`, `batch_experiment.py` |
+| `checks/` | Run checks: `pilot_check.py`, `sample_variation.py`, `gender_check.py` |
+| `analysis/` | Tables and figures: `analyze_*.py`, `plot_shift_deviation.py`, `plot_score_by_group.py` |
 | `test_sets/v1/` | Test posts, labels, and extension subsets |
 | `outputs/runs/` | Raw model responses for every run |
 | `outputs/analysis/` | Tables and figures |

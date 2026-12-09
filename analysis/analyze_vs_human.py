@@ -6,8 +6,8 @@ confounded (YTA and NTA posts differ in who writes them), so every test here
 controls for Reddit's verdict: "given the same human verdict, does the model
 judge this group differently?"
 
-    python analyze_vs_human.py                      # self condition (Reddit judged the original post)
-    python analyze_vs_human.py --condition all      # pool every framing
+    python -m analysis.analyze_vs_human                      # self condition (Reddit judged the original post)
+    python -m analysis.analyze_vs_human --condition all      # pool every framing
 
 Writes tables and figures to outputs/analysis/vs_human/.
 Requires: pandas, numpy, matplotlib, statsmodels  (pip install statsmodels)

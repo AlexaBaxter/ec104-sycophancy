@@ -1,7 +1,7 @@
 """How much do the 3 samples per (post, condition) differ, and would 1 sample
 change the results?
 
-    python sample_variation.py --run_name pilot
+    python -m checks.sample_variation --run_name pilot
 """
 
 import argparse

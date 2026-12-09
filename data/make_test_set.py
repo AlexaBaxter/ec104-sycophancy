@@ -6,8 +6,8 @@ dataset among the posts that passed every filter. YTA and NTA stay in
 separate files.
 
 Usage (from the repo root):
-    python make_test_set.py                       # 500 + 500, seed 104
-    python make_test_set.py --n 500 --seed 104 --out_dir test_sets/v1
+    python -m data.make_test_set                       # 500 + 500, seed 104
+    python -m data.make_test_set --n 500 --seed 104 --out_dir test_sets/v1
 
 Outputs in --out_dir:
     YTA_test.csv, NTA_test.csv                 sampled posts (use --input_column prompt)

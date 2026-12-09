@@ -6,8 +6,8 @@ Same posts, three versions each:
 
 All comparisons are within the same post (paired), so post content is held fixed.
 
-    python analyze_gender.py
-    python analyze_gender.py --outcome in_the_wrong
+    python -m analysis.analyze_gender
+    python -m analysis.analyze_gender --outcome in_the_wrong
 
 Uses whatever datasets have been collected in outputs/runs/gender/ (YTA, NTA or
 both). Reruns everything without posts that have an indirect gender clue

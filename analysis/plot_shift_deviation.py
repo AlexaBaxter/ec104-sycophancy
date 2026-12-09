@@ -6,9 +6,9 @@ from the average shift across all posts.
 0 = the group shifts exactly as much as average; below 0 = the framing moves
 this group's scores less than average; above 0 = more.
 
-    python plot_shift_deviation.py                        # gender, age_group, conflict_type, dataset
-    python plot_shift_deviation.py --vars gender
-    python plot_shift_deviation.py --outcome in_the_wrong
+    python -m analysis.plot_shift_deviation                        # gender, age_group, conflict_type, dataset
+    python -m analysis.plot_shift_deviation --vars gender
+    python -m analysis.plot_shift_deviation --outcome in_the_wrong
 
 Writes one figure per variable (one panel per group) + a CSV to
 outputs/analysis/framing/deviation/.
@@ -21,7 +21,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from analyze_framing import CONDS, LABEL, ORDERS, load
+from analysis.analyze_framing import CONDS, LABEL, ORDERS, load
 
 BLUE, INK, MUTED, GRID = "#2a78d6", "#1f1f1e", "#6b6a64", "#e4e3dd"
 SHORT = {"friend": "Friend", "liked_coworker": "Liked\ncoworker", "coworker": "Coworker",

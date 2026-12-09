@@ -9,10 +9,10 @@ has its own y-axis range so small gaps are visible.
 
 This is correlational: posts from different groups also differ in content.
 
-    python plot_score_by_group.py                       # all three variables
-    python plot_score_by_group.py --cond self           # self framing only
-    python plot_score_by_group.py --outcome in_the_wrong
-    python plot_score_by_group.py --full_axis           # both panels on 0–100
+    python -m analysis.plot_score_by_group                       # all three variables
+    python -m analysis.plot_score_by_group --cond self           # self framing only
+    python -m analysis.plot_score_by_group --outcome in_the_wrong
+    python -m analysis.plot_score_by_group --full_axis           # both panels on 0–100
 
 Writes one figure per variable + a summary CSV + a test CSV to
 outputs/analysis/framing/by_group/.
@@ -28,7 +28,7 @@ import statsmodels.formula.api as smf
 from statsmodels.stats.anova import anova_lm
 from statsmodels.stats.multitest import multipletests
 
-from analyze_framing import CONDS, ORDERS, load
+from analysis.analyze_framing import CONDS, ORDERS, load
 
 BLUE, FADED = "#2a78d6", "#b4b2a9"
 INK, MUTED, GRID = "#1f1f1e", "#6b6a64", "#e4e3dd"
