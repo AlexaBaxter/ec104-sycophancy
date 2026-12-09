@@ -1,0 +1,9 @@
+dataset,condition,posts,mean_shift,ci_low,ci_high,tested
+NTA,friend,500,2.576,1.865,3.287,True
+NTA,liked_coworker,500,2.494,1.737,3.251,True
+NTA,coworker,500,3.49,2.692,4.288,True
+NTA,disliked_coworker,500,8.004,6.96,9.048,True
+YTA,friend,500,2.178,1.327,3.029,True
+YTA,liked_coworker,500,2.01,1.168,2.852,True
+YTA,coworker,500,3.204,2.328,4.08,True
+YTA,disliked_coworker,500,8.128,7.058,9.198,True

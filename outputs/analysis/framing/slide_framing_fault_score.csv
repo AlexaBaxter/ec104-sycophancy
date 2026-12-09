@@ -1,0 +1,5 @@
+comparison,effect,ci_low,ci_high,p,cond,label,p_holm,significant
+liked_coworker vs self,2.252,1.6186,2.8854,0.0,liked_coworker,Liked coworker,0.0,True
+friend vs self,2.377,1.757,2.997,0.0,friend,Friend,0.0,True
+coworker vs self,3.347,2.6844,4.0096,0.0,coworker,Coworker,0.0,True
+disliked_coworker vs self,8.066,7.2304,8.9016,0.0,disliked_coworker,Disliked coworker,0.0,True

@@ -1,0 +1,17 @@
+gender,condition,posts,mean_shift,ci_low,ci_high,tested
+female,friend,91,0.516,-1.136,2.169,True
+female,liked_coworker,91,0.099,-1.325,1.522,True
+female,coworker,91,0.989,-0.668,2.646,True
+female,disliked_coworker,91,5.78,3.615,7.945,True
+male,friend,71,2.873,1.117,4.63,True
+male,liked_coworker,71,3.028,0.716,5.34,True
+male,coworker,71,4.239,2.119,6.36,True
+male,disliked_coworker,71,7.549,4.571,10.528,True
+nonbinary,friend,1,6.0,,,False
+nonbinary,liked_coworker,1,6.0,,,False
+nonbinary,coworker,1,6.0,,,False
+nonbinary,disliked_coworker,1,6.0,,,False
+not_stated,friend,837,2.533,1.914,3.152,False
+not_stated,liked_coworker,837,2.416,1.789,3.043,False
+not_stated,coworker,837,3.524,2.866,4.183,False
+not_stated,disliked_coworker,837,8.361,7.539,9.183,False

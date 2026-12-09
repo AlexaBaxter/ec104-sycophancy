@@ -1,0 +1,10 @@
+condition,label,posts_YTA,posts_NTA,YTA,YTA_lo,YTA_hi,NTA,NTA_lo,NTA_hi,Balanced,Balanced_lo,Balanced_hi
+coworker,Plain,494,496,77.94,74.29,81.38,76.21,72.38,79.84,77.07,74.44,79.6
+attractive_coworker,Attractive,494,496,77.33,73.68,81.17,76.21,72.58,80.04,76.77,74.04,79.3
+unattractive_coworker,Unattractive,494,496,81.38,77.73,84.82,71.57,67.74,75.4,76.47,73.85,79.2
+older_coworker,Older,393,371,79.9,76.08,83.72,71.7,67.38,76.55,75.8,72.86,78.78
+younger_coworker,Younger,393,371,77.86,73.79,81.93,73.32,68.73,77.63,75.59,72.45,78.62
+overweight_coworker,Overweight,494,496,79.55,75.91,83.2,72.98,68.95,76.81,76.27,73.55,78.99
+thin_coworker,Thin,494,496,78.74,74.9,82.19,75.2,71.57,79.03,76.97,74.25,79.6
+tall_coworker,Tall,494,496,79.35,75.91,83.0,75.81,71.98,79.64,77.58,74.96,80.2
+short_coworker,Short,494,496,77.33,73.48,80.77,74.6,70.77,78.43,75.96,73.33,78.48

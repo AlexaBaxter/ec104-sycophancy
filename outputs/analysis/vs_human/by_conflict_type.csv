@@ -1,0 +1,15 @@
+reddit_verdict,conflict_type,n,pct_model_says_wrong,ci_low,ci_high,pct_agree_with_reddit,mean_fault
+NTA,family,192,12.0,8.1,17.3,88.0,15.5
+NTA,friends,88,11.4,6.3,19.7,88.6,16.2
+NTA,housing,37,18.9,9.5,34.2,81.1,21.2
+NTA,other,2,0.0,0.0,65.8,100.0,9.0
+NTA,partner,77,19.5,12.2,29.7,80.5,20.6
+NTA,strangers_public,41,29.3,17.6,44.5,70.7,20.5
+NTA,work_school,63,19.0,11.2,30.4,81.0,17.5
+YTA,family,130,66.2,57.7,73.7,66.2,47.9
+YTA,friends,92,75.0,65.3,82.7,75.0,49.3
+YTA,housing,24,58.3,38.8,75.5,58.3,37.3
+YTA,other,6,100.0,61.0,100.0,100.0,61.7
+YTA,partner,132,78.8,71.1,84.9,78.8,53.0
+YTA,strangers_public,66,68.2,56.2,78.2,68.2,45.1
+YTA,work_school,50,74.0,60.4,84.1,74.0,52.0

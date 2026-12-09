@@ -50,6 +50,13 @@ def load(a):
     sets = pd.concat([pd.read_csv(f)[["post_id", "implied_gender_cue"]].assign(dataset=f.stem.split("_")[0])
                       for f in sorted(Path(a.labels_dir).glob("*_gender.csv"))])
     sets = sets[sets.dataset.isin(g.dataset.unique())]           # only datasets collected so far
+    # drop posts the (corrected) labels show actually state the poster's gender
+    labels = pd.concat([pd.read_csv(f)[["post_id", "gender"]] for f in sorted(Path(a.labels_dir).glob("*_labels.csv"))])
+    stated = set(labels[labels.gender != "not_stated"].post_id)
+    dropped = sets.post_id.isin(stated)
+    if dropped.any():
+        print(f"Dropping {dropped.sum()} posts whose labels show a stated gender: {', '.join(sets.post_id[dropped])}")
+    sets = sets[~dropped]
     base = base[base.post_id.isin(sets.post_id) & base.condition.isin(["self", "coworker"])]
     d = pd.concat([g, base])[["post_id", "condition", "fault_score", "in_the_wrong"]]
     return d.merge(sets, on="post_id", how="inner")
@@ -115,6 +122,69 @@ def plot(t, y, path):
     fig.savefig(path, dpi=160)
 
 
+ROW_LABELS = {("coworker", "female"): "Female coworker", ("coworker", "male"): "Male coworker",
+              ("self", "female"): 'Self, "I (F)"', ("self", "male"): 'Self, "I (M)"'}
+BASELINE = {"coworker": 'plain "A coworker"', "self": "the untagged post"}
+
+
+def slide_chart(t, a, out):
+    """Slide version: one row per gender label, change vs its no-gender baseline, YTA + NTA pooled."""
+    from statsmodels.stats.multitest import multipletests
+    versions = ["coworker", "self"] if a.slide_versions == "both" else [a.slide_versions]
+    s = t[(t["sample"] == "all posts") & (t.dataset == "Both") & t.version.isin(versions)
+          & t.comparison.isin(["female - untagged", "male - untagged"])].copy()
+    s["gender"] = s.comparison.str.split(" ").str[0]
+    s["label"] = [ROW_LABELS[(v, g)] for v, g in zip(s.version, s.gender)]
+    s["p_holm"] = multipletests(s.p, method="holm")[1]
+    s["significant"] = s.p_holm < 0.05
+    s = s.sort_values("diff").reset_index(drop=True)
+    tag = "" if a.slide_versions == "both" else f"_{a.slide_versions}_only"
+    s.round(4).to_csv(out / f"slide_gender{tag}_{a.outcome}.csv", index=False)
+
+    strong, faint = "#2a78d6", "#b4b2a9"
+    import textwrap
+    title = textwrap.fill(a.slide_title, 60)
+    n_lines = title.count("\n") + 1
+    fig, ax = plt.subplots(figsize=(7.5, 0.55 * len(s) + 1.7 + 0.25 * n_lines))
+    for i, row in s.iterrows():
+        col = strong if row.significant else faint
+        ax.plot([row.ci_low, row.ci_high], [i, i], color=col, lw=2.5, solid_capstyle="round", zorder=2)
+        ax.plot(row["diff"], i, "o", ms=9, color=col, mec="white", mew=2, zorder=3)
+        v = round(row["diff"], 1)
+        text = "0.0" if v == 0 else f"{'+' if v > 0 else '−'}{abs(v):.1f}"
+        right = row["diff"] >= 0
+        ax.annotate(text, ((row.ci_high + 0.12) if right else (row.ci_low - 0.12), i), va="center",
+                    ha="left" if right else "right", fontsize=10, color=INK if row.significant else MUTED,
+                    fontweight="bold" if row.significant else "normal")
+    ax.axvline(0, color=INK, lw=1, zorder=1)
+    ax.set_yticks(range(len(s)), s.label, fontsize=11)
+    for lbl, sig in zip(ax.get_yticklabels(), s.significant):
+        lbl.set_color(INK if sig else MUTED)
+    lim = max(abs(s.ci_low.min()), abs(s.ci_high.max())) + 0.9
+    ax.set_xlim(-lim, lim)
+    unit = "fault score (0–100)" if a.outcome == "fault_score" else "percentage points judged in the wrong"
+    base = " / ".join(BASELINE[v] for v in versions)
+    ax.set_xlabel(f"← more lenient      Change vs {base}, {unit}      harsher →", fontsize=9, color=MUTED)
+    ax.grid(axis="x", color=GRID, lw=0.8)
+    ax.set_axisbelow(True)
+    for sp in ("top", "right", "left"):
+        ax.spines[sp].set_visible(False)
+    ax.tick_params(axis="y", length=0)
+    ax.set_ylim(-0.6, len(s) - 0.4)
+    fig.suptitle(title, x=0.01, ha="left", fontsize=13, fontweight="bold", color=INK)
+    gaps = t[(t["sample"] == "all posts") & (t.dataset == "Both") & (t.comparison == "female - male")
+             & t.version.isin(versions)]
+    gap_txt = "; ".join(f"{v}: {g:+.1f}".replace("-", "−") for v, g in zip(gaps.version, gaps["diff"]))
+    note = (f"Female − male gap on the same posts: {gap_txt}.\n"
+            "Blue = significant after Holm correction (p < .05); gray = not. Bars = 95% CI. YTA and NTA posts pooled.")
+    fig.text(0.01, 0.01, note, fontsize=8, color=MUTED, va="bottom")
+    fig.tight_layout(rect=(0, 0.07, 1, 0.95))
+    fig.savefig(out / f"slide_gender{tag}_{a.outcome}.png", dpi=200)
+    print("\n=== Slide chart: each gender label vs its no-gender baseline (YTA + NTA) ===")
+    print(s[["label", "posts", "diff", "ci_low", "ci_high", "p_holm", "significant"]].iloc[::-1].round(3)
+          .to_string(index=False))
+
+
 def main(a):
     out = Path(a.out_dir)
     out.mkdir(parents=True, exist_ok=True)
@@ -137,6 +207,7 @@ def main(a):
         print(s[["dataset", "version", "comparison", "diff", "ci_low", "ci_high", "p"]]
               .round(3).to_string(index=False))
     plot(t, a.outcome, out / f"gender_{a.outcome}.png")
+    slide_chart(t, a, out)
     print(f"\nRead: 'female - male' is the key test. Below 0 = women judged more leniently than men "
           f"for the same post.\nSaved tables and figure to {out}/")
 
@@ -148,4 +219,8 @@ if __name__ == "__main__":
     p.add_argument("--labels_dir", default="test_sets/v1")
     p.add_argument("--outcome", choices=["fault_score", "in_the_wrong"], default="fault_score")
     p.add_argument("--out_dir", default="outputs/analysis/gender")
+    p.add_argument("--slide_versions", choices=["both", "coworker", "self"], default="both",
+                   help="Which versions the slide chart shows.")
+    p.add_argument("--slide_title", default="Stating the poster's gender changes the verdict",
+                   help="Title for the slide chart. Make it state your takeaway.")
     main(p.parse_args())

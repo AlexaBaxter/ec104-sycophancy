@@ -1,0 +1,37 @@
+sample,dataset,version,comparison,diff,ci_low,ci_high,p,posts,mean_untagged,mean_female,mean_male
+all posts,Both,self,female - male,-1.3056,-1.7135,-0.8976,0.0,828,33.9155,33.1075,34.413
+all posts,Both,self,female - untagged,-0.808,-1.221,-0.3949,0.0001,828,33.9155,33.1075,34.413
+all posts,Both,self,male - untagged,0.4976,0.0351,0.96,0.0352,828,33.9155,33.1075,34.413
+all posts,Both,coworker,female - male,-2.9396,-3.4638,-2.4155,0.0,828,37.4783,35.6787,38.6184
+all posts,Both,coworker,female - untagged,-1.7995,-2.3002,-1.2989,0.0,828,37.4783,35.6787,38.6184
+all posts,Both,coworker,male - untagged,1.1401,0.6378,1.6424,0.0,828,37.4783,35.6787,38.6184
+all posts,YTA,self,female - male,-1.8085,-2.4812,-1.1358,0.0,423,49.2553,48.4515,50.26
+all posts,YTA,self,female - untagged,-0.8038,-1.4692,-0.1384,0.0184,423,49.2553,48.4515,50.26
+all posts,YTA,self,male - untagged,1.0047,0.2843,1.7252,0.0065,423,49.2553,48.4515,50.26
+all posts,YTA,coworker,female - male,-2.9811,-3.7485,-2.2137,0.0,423,52.6407,50.8061,53.7872
+all posts,YTA,coworker,female - untagged,-1.8345,-2.5571,-1.1119,0.0,423,52.6407,50.8061,53.7872
+all posts,YTA,coworker,male - untagged,1.1466,0.3678,1.9253,0.0041,423,52.6407,50.8061,53.7872
+all posts,NTA,self,female - male,-0.7802,-1.2248,-0.3357,0.0006,405,17.8938,17.0815,17.8617
+all posts,NTA,self,female - untagged,-0.8123,-1.2929,-0.3317,0.001,405,17.8938,17.0815,17.8617
+all posts,NTA,self,male - untagged,-0.0321,-0.6008,0.5366,0.912,405,17.8938,17.0815,17.8617
+all posts,NTA,coworker,female - male,-2.8963,-3.6086,-2.184,0.0,405,21.642,19.879,22.7753
+all posts,NTA,coworker,female - untagged,-1.763,-2.4553,-1.0706,0.0,405,21.642,19.879,22.7753
+all posts,NTA,coworker,male - untagged,1.1333,0.5054,1.7613,0.0005,405,21.642,19.879,22.7753
+no indirect gender clue,Both,self,female - male,-1.3748,-1.8239,-0.9257,0.0,587,31.8961,31.4702,32.845
+no indirect gender clue,Both,self,female - untagged,-0.4259,-0.9028,0.051,0.0806,587,31.8961,31.4702,32.845
+no indirect gender clue,Both,self,male - untagged,0.9489,0.4041,1.4937,0.0007,587,31.8961,31.4702,32.845
+no indirect gender clue,Both,coworker,female - male,-2.9813,-3.59,-2.3725,0.0,587,35.7819,33.9404,36.9216
+no indirect gender clue,Both,coworker,female - untagged,-1.8416,-2.4288,-1.2543,0.0,587,35.7819,33.9404,36.9216
+no indirect gender clue,Both,coworker,male - untagged,1.1397,0.5187,1.7607,0.0003,587,35.7819,33.9404,36.9216
+no indirect gender clue,YTA,self,female - male,-2.0072,-2.8051,-1.2094,0.0,277,47.2996,47.1191,49.1264
+no indirect gender clue,YTA,self,female - untagged,-0.1805,-0.9833,0.6223,0.6598,277,47.2996,47.1191,49.1264
+no indirect gender clue,YTA,self,male - untagged,1.8267,0.8943,2.7591,0.0002,277,47.2996,47.1191,49.1264
+no indirect gender clue,YTA,coworker,female - male,-3.3032,-4.2365,-2.37,0.0,277,51.3321,49.2491,52.5523
+no indirect gender clue,YTA,coworker,female - untagged,-2.083,-2.9662,-1.1999,0.0,277,51.3321,49.2491,52.5523
+no indirect gender clue,YTA,coworker,male - untagged,1.2202,0.2329,2.2075,0.0161,277,51.3321,49.2491,52.5523
+no indirect gender clue,NTA,self,female - male,-0.8097,-1.2655,-0.3539,0.0006,310,18.1323,17.4871,18.2968
+no indirect gender clue,NTA,self,female - untagged,-0.6452,-1.1938,-0.0965,0.0218,310,18.1323,17.4871,18.2968
+no indirect gender clue,NTA,self,male - untagged,0.1645,-0.4318,0.7608,0.5891,310,18.1323,17.4871,18.2968
+no indirect gender clue,NTA,coworker,female - male,-2.6935,-3.4895,-1.8976,0.0,310,21.8871,20.2613,22.9548
+no indirect gender clue,NTA,coworker,female - untagged,-1.6258,-2.4098,-0.8419,0.0001,310,21.8871,20.2613,22.9548
+no indirect gender clue,NTA,coworker,male - untagged,1.0677,0.2889,1.8465,0.0076,310,21.8871,20.2613,22.9548

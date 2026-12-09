@@ -1,0 +1,9 @@
+gender,condition,posts,group_shift,overall_shift,deviation,ci_low,ci_high
+female,friend,88,0.557,2.377,-1.82,-3.526,-0.114
+female,liked_coworker,88,0.148,2.252,-2.104,-3.574,-0.635
+female,coworker,88,1.136,3.347,-2.211,-3.891,-0.53
+female,disliked_coworker,88,5.932,8.066,-2.134,-4.361,0.092
+male,friend,69,2.957,2.377,0.58,-1.224,2.384
+male,liked_coworker,69,3.551,2.252,1.299,-0.918,3.516
+male,coworker,69,4.333,3.347,0.986,-1.191,3.164
+male,disliked_coworker,69,7.768,8.066,-0.298,-3.347,2.752

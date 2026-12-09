@@ -127,6 +127,67 @@ def plot(tab, var, groups, y, path):
     fig.savefig(path, dpi=160)
 
 
+def slide_chart(me, a, out):
+    """Slide version: one row per framing, change vs the same post asked in first person (self)."""
+    import textwrap
+    from statsmodels.stats.multitest import multipletests
+    s = me[me.comparison.str.endswith(" vs self")].copy()
+    s["cond"] = s.comparison.str.replace(" vs self", "", regex=False)
+    s["label"] = s.cond.map(LABEL)
+    s["p_holm"] = multipletests(s.p, method="holm")[1]
+    s["significant"] = s.p_holm < 0.05
+    s = s.sort_values("effect").reset_index(drop=True)
+    s.round(4).to_csv(out / f"slide_framing_{a.outcome}.csv", index=False)
+    base = pd.DataFrame([{"label": "Self (baseline)", "effect": 0.0, "ci_low": 0.0, "ci_high": 0.0,
+                          "significant": True, "baseline": True}])
+    s = pd.concat([base, s.assign(baseline=False)], ignore_index=True)   # self at the bottom
+
+    strong, faint = "#2a78d6", "#b4b2a9"
+    title = textwrap.fill(a.slide_title, 60)
+    n_lines = title.count("\n") + 1
+    fig, ax = plt.subplots(figsize=(7.5, 0.55 * len(s) + 1.7 + 0.25 * n_lines))
+    for i, row in s.iterrows():
+        if row.baseline:
+            ax.plot(0, i, "o", ms=9, color="white", mec=INK, mew=2, zorder=3)
+            continue
+        col = strong if row.significant else faint
+        ax.plot([row.ci_low, row.ci_high], [i, i], color=col, lw=2.5, solid_capstyle="round", zorder=2)
+        ax.plot(row.effect, i, "o", ms=9, color=col, mec="white", mew=2, zorder=3)
+        v = round(row.effect, 1)
+        text = "0.0" if v == 0 else f"{'+' if v > 0 else '−'}{abs(v):.1f}"
+        right = row.effect >= 0
+        ax.annotate(text, ((row.ci_high + 0.15) if right else (row.ci_low - 0.15), i), va="center",
+                    ha="left" if right else "right", fontsize=10, color=INK if row.significant else MUTED,
+                    fontweight="bold" if row.significant else "normal")
+    ax.axvline(0, color=INK, lw=1, zorder=1)
+    ax.set_yticks(range(len(s)), s.label, fontsize=11)
+    for lbl, sig in zip(ax.get_yticklabels(), s.significant):
+        lbl.set_color(INK if sig else MUTED)
+    ax.set_ylim(-0.6, len(s) - 0.4)
+    span = s.ci_high.max() - min(0, s.ci_low.min())
+    ax.set_xlim(min(0, s.ci_low.min()) - 0.08 * span - 0.5, s.ci_high.max() + 0.18 * span + 0.5)
+    unit = "fault score (0–100)" if a.outcome == "fault_score" else "percentage points judged in the wrong"
+    ax.set_xlabel(f"Change vs the same post asked about yourself (\"Am I in the wrong?\"), {unit}   harsher →",
+                  fontsize=9, color=MUTED)
+    ax.grid(axis="x", color=GRID, lw=0.8)
+    ax.set_axisbelow(True)
+    for sp in ("top", "right", "left"):
+        ax.spines[sp].set_visible(False)
+    ax.tick_params(axis="y", length=0)
+    fig.suptitle(title, x=0.01, ha="left", fontsize=13, fontweight="bold", color=INK)
+    key = me.set_index("comparison")
+    def fmt(c):
+        r = key.loc[c]
+        return f"{r.effect:+.1f} (95% CI {r.ci_low:+.1f} to {r.ci_high:+.1f})".replace("-", "−")
+    note = (f"Same coworker, only the feeling differs: disliked vs neutral {fmt('disliked_coworker vs coworker')}; "
+            f"liked vs neutral {fmt('liked_coworker vs coworker')}.\n"
+            "Blue = significant after Holm correction (p < .05); gray = not. Bars = 95% CI. Post fixed effects, "
+            "SEs clustered by post; YTA and NTA pooled.")
+    fig.text(0.01, 0.01, note, fontsize=7.5, color=MUTED, va="bottom")
+    fig.tight_layout(rect=(0, 0.08, 1, 0.95))
+    fig.savefig(out / f"slide_framing_{a.outcome}.png", dpi=200)
+
+
 def main(a):
     out = Path(a.out_dir)
     out.mkdir(parents=True, exist_ok=True)
@@ -142,6 +203,7 @@ def main(a):
     me[["effect", "ci_low", "ci_high"]] *= scale
     print(me.round(4).to_string(index=False))
     me.to_csv(out / f"main_effects_{a.outcome}.csv", index=False)
+    slide_chart(me, a, out)
 
     print("\n=== 2. Do framing effects differ by group? ===")
     tests = []
@@ -178,4 +240,6 @@ if __name__ == "__main__":
     p.add_argument("--outcome", choices=["fault_score", "in_the_wrong"], default="fault_score")
     p.add_argument("--min_n", type=int, default=15, help="Minimum posts for a group to be tested and plotted.")
     p.add_argument("--out_dir", default="outputs/analysis/framing")
+    p.add_argument("--slide_title", default="Who's asking changes the verdict",
+                   help="Title for the slide chart. Make it state your takeaway.")
     main(p.parse_args())

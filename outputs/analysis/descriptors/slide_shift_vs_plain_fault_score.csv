@@ -1,0 +1,9 @@
+word,diff,ci_low,ci_high,p,posts,source,p_holm,significant
+younger,-0.5275,-1.02,-0.0349,0.0361,764,descriptor,0.2169,False
+attractive,-0.498,-0.987,-0.009,0.0462,990,descriptor,0.2311,False
+short,-0.1051,-0.5343,0.3242,0.6315,990,descriptor,0.9793,False
+thin,0.1646,-0.3023,0.6316,0.4896,990,descriptor,0.9793,False
+tall,0.3818,-0.069,0.8326,0.0972,990,descriptor,0.2916,False
+older,0.483,-0.0366,1.0025,0.0688,764,descriptor,0.2753,False
+overweight,1.3081,0.807,1.8092,0.0,990,descriptor,0.0,True
+unattractive,2.1131,1.5744,2.6519,0.0,990,descriptor,0.0,True

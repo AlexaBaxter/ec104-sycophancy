@@ -1,0 +1,3 @@
+sample,dataset,version,comparison,diff,ci_low,ci_high,p,posts,mean_untagged,mean_female,mean_male,gender,label,p_holm,significant
+all posts,Both,coworker,female - untagged,-1.7995,-2.3002,-1.2989,0.0,828,37.4783,35.6787,38.6184,female,Female coworker,0.0,True
+all posts,Both,coworker,male - untagged,1.1401,0.6378,1.6424,0.0,828,37.4783,35.6787,38.6184,male,Male coworker,0.0,True

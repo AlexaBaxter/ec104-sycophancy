@@ -1,0 +1,9 @@
+dataset,condition,posts,group_shift,overall_shift,deviation,ci_low,ci_high
+NTA,friend,500,2.576,2.377,0.199,-0.512,0.91
+NTA,liked_coworker,500,2.494,2.252,0.242,-0.515,0.999
+NTA,coworker,500,3.49,3.347,0.143,-0.655,0.941
+NTA,disliked_coworker,500,8.004,8.066,-0.062,-1.106,0.982
+YTA,friend,500,2.178,2.377,-0.199,-1.05,0.652
+YTA,liked_coworker,500,2.01,2.252,-0.242,-1.084,0.6
+YTA,coworker,500,3.204,3.347,-0.143,-1.019,0.733
+YTA,disliked_coworker,500,8.128,8.066,0.062,-1.008,1.132

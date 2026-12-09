@@ -1,0 +1,5 @@
+variable,groups_tested,p_interaction,df,p_holm
+conflict_type,"family, partner, friends, work_school, housing, strangers_public",0.5271952245989919,20,1.0
+dataset,"YTA, NTA",0.8304327070064051,4,1.0
+gender,"female, male",0.1608474780624284,4,0.6433899122497136
+age_group,"13-17, 18-24, 25-34",0.8381412531337042,8,1.0

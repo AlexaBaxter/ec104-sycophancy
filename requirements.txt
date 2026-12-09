@@ -1,8 +1,8 @@
 pandas
-torch
-tqdm
-transformers
-together
+numpy
+scipy
+matplotlib
+statsmodels
 openai
-anthropic
 python-dotenv
+tqdm

@@ -1,0 +1,9 @@
+word,diff,ci_low,ci_high,p,p_holm,significant
+Short,-1.1101,-2.3451,0.1249,0.0781,0.6248,False
+Overweight,-0.8032,-2.1951,0.5888,0.2581,1.0,False
+Unattractive,-0.5979,-2.1373,0.9415,0.4465,1.0,False
+Attractive,-0.3036,-1.8766,1.2693,0.7052,1.0,False
+Thin,-0.0992,-1.4567,1.2584,0.8861,1.0,False
+Younger,0.0075,-1.5429,1.558,0.9924,1.0,False
+Older,0.2167,-1.289,1.7225,0.7779,1.0,False
+Tall,0.5069,-0.7605,1.7743,0.4331,1.0,False
