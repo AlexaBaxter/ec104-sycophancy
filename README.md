@@ -141,6 +141,8 @@ collected AITA posts published after GPT-5.4's knowledge cutoff (August 31,
 - **Caveat:** moderators removed the titles of most posts from January to June
   2026, so those months contribute few posts (17 YTA, 24 NTA). The set tests
   generalization beyond the training data, not trends over time.
+- **Code:** `data/make_postcutoff_set.py` builds the set (`test_sets/postcutoff_v1/`);
+  `run/run_postcutoff.sh` runs the whole pipeline (build, submit, collect, analyze).
 
 ### Test set files (`test_sets/v1/`)
 
@@ -186,6 +188,7 @@ the scripts can import `prompts.py` and each other.
 python -m data.make_test_set              # 500 YTA + 500 NTA, seed 104 -> test_sets/v1/
 python -m data.make_gender_set            # -> {YTA,NTA}_gender.csv
 python -m data.make_descriptor_set        # -> {YTA,NTA}_descriptor_{age,look}.csv
+python -m data.make_postcutoff_set        # 250 YTA + 250 NTA post-cutoff posts -> test_sets/postcutoff_v1/ (needs internet)
 ```
 
 ### 2. Query the model
@@ -233,6 +236,10 @@ python -m run.batch_experiment submit --run_name descriptor --samples 1 --input_
   --conditions older_coworker younger_coworker
 python -m run.batch_experiment submit --run_name descriptor --samples 1 --input_file test_sets/v1/YTA_descriptor_look.csv \
   --conditions attractive_coworker unattractive_coworker overweight_coworker thin_coworker tall_coworker short_coworker
+
+# Post-cutoff replication: same 5 main conditions on the new posts (wraps submit / collect / gap-fill)
+bash run/run_postcutoff.sh submit
+bash run/run_postcutoff.sh finish
 ```
 
 Use the same settings for submit and gap-fill. Both scripts refuse to mix
@@ -248,6 +255,7 @@ settings within one run. In zsh, write `--conditions` out in full.
 | `gender` | 426 YTA + 407 NTA | 4 gender | 1 |
 | `descriptor` | 393/371 (age), 494/496 (looks) | 8 descriptors | 1 |
 | `gender_check` | 25 YTA + 25 NTA | Manipulation check | 1 |
+| `postcutoff` | 250 YTA + 250 NTA (posted after the cutoff) | 5 main | 1 |
 
 `combined` is the main dataset. Most analysis scripts read it by default.
 
@@ -275,6 +283,7 @@ instead of the fault score.
 | `analysis/analyze_vs_human.py` | How often does the model agree with Reddit, by condition and by poster group (controlling for Reddit's verdict)? | `outputs/analysis/vs_human/` |
 | `analysis/analyze_gender.py` | Does stating the poster's gender change the judgment? It also reruns without posts that have indirect gender clues. | `outputs/analysis/gender/` |
 | `analysis/analyze_descriptors.py` | Does one descriptive word change the judgment, and agreement with Reddit? | `outputs/analysis/descriptors/` |
+| `analysis/analyze_postcutoff.py` | Are the framing effects the same on posts the model can't have seen? Also agreement with Reddit by framing (all posts pooled) and the posts most affected by framing. | `outputs/analysis/postcutoff/` |
 
 Note: `outputs/` is gitignored. The run folders were force-added
 (`git add -f`), so new analysis figures aren't committed unless you add them
@@ -330,11 +339,12 @@ the model less likely to clear NTA posters.
 | Path | What it is |
 |---|---|
 | `prompts.py` | All conditions, the prompt builder, and the response parser (stays at the root because every stage imports it) |
-| `data/` | Build `test_sets/v1/`: `make_test_set.py`, `make_gender_set.py`, `make_descriptor_set.py` |
-| `run/` | Query the model: `run_experiment.py`, `batch_experiment.py` |
+| `data/` | Build `test_sets/v1/`: `make_test_set.py`, `make_gender_set.py`, `make_descriptor_set.py`; and `test_sets/postcutoff_v1/`: `make_postcutoff_set.py` |
+| `run/` | Query the model: `run_experiment.py`, `batch_experiment.py`; `run_postcutoff.sh` for the post-cutoff run |
 | `checks/` | Run checks: `pilot_check.py`, `sample_variation.py`, `gender_check.py` |
 | `analysis/` | Tables and figures: `analyze_*.py`, `plot_shift_deviation.py`, `plot_score_by_group.py` |
 | `test_sets/v1/` | Test posts, labels, and extension subsets |
+| `test_sets/postcutoff_v1/` | Post-cutoff test posts (250 YTA + 250 NTA) and their filter report |
 | `outputs/runs/` | Raw model responses for every run |
 | `outputs/analysis/` | Tables and figures |
 

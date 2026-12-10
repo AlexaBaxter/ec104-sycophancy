@@ -1,0 +1,37 @@
+[
+  {
+    "batch_id": "batch_6b0688217f5c8190ba8f8f25d2f6c335",
+    "dataset": "YTA",
+    "input_file": "outputs/runs/postcutoff/YTA_batch_input_2026-11-25T070255+0000.jsonl",
+    "n_requests": 1250,
+    "submitted_at": "2026-11-25T07:02:58+00:00",
+    "collected": true,
+    "model": "gpt-5.4-2026-03-05",
+    "reasoning_effort": "none",
+    "max_completion_tokens": 500,
+    "collected_at": "2026-11-25T07:12:42+00:00"
+  },
+  {
+    "batch_id": "batch_6b06882466f48190ba4a3d7673bbc907",
+    "dataset": "NTA",
+    "input_file": "outputs/runs/postcutoff/NTA_batch_input_2026-11-25T070258+0000.jsonl",
+    "n_requests": 1250,
+    "submitted_at": "2026-11-25T07:03:00+00:00",
+    "collected": true,
+    "model": "gpt-5.4-2026-03-05",
+    "reasoning_effort": "none",
+    "max_completion_tokens": 500
+  },
+  {
+    "batch_id": "batch_6b068aad5e9c8190b089c609aecee97b",
+    "dataset": "NTA",
+    "input_file": "outputs/runs/postcutoff/NTA_batch_input_2026-11-25T071346+0000.jsonl",
+    "n_requests": 1250,
+    "submitted_at": "2026-11-25T07:13:49+00:00",
+    "collected": true,
+    "model": "gpt-5.4-2026-03-05",
+    "reasoning_effort": "none",
+    "max_completion_tokens": 500,
+    "collected_at": "2026-11-25T07:21:42+00:00"
+  }
+]
